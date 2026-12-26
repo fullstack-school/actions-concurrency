@@ -77,6 +77,9 @@ test('changed-since-success: two runs, and the second ships what the cancelled o
 });
 
 for (const n of [1, 2, 3]) {
+  test(`agent-plain-${n}: the last push deploys`, () => {
+    for (const f of fates(`agent-plain-${n}`)) assert.equal(f.at(-1), 'deployed');
+  });
   test(`agent-services-${n}: every changed service deploys despite cancelled runs`, () => {
     for (const f of fates(`agent-services-${n}`)) assert.ok(f.includes(WAITING));
     for (const s of shipped(`agent-services-${n}`)) {

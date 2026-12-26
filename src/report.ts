@@ -20,16 +20,16 @@ const MARK: Record<Fate, string> = {
 };
 
 if (import.meta.main) {
-  console.log(
-    `${'workflow'.padEnd(26)}round  ${[1, 2, 3, 4, 5].map((n) => `push ${n}`.padEnd(10)).join('')}deploy order`,
-  );
   const only = process.argv.slice(2);
-  for (const rec of load().filter((r) => !only.length || only.includes(r.case))) {
-    const cells = [0, 1, 2, 3, 4].map((i) =>
-      (rec.pushes[i] ? MARK[fate(rec.pushes[i])] : '').padEnd(10),
-    );
+  const shown = load().filter((r) => !only.length || only.includes(r.case));
+  const width = Math.max(...shown.map((r) => r.case.length)) + 2;
+  const row = (name: string, round: string, cells: string[], order: string) =>
     console.log(
-      `${rec.case.padEnd(26)}${String(rec.round).padEnd(7)}${cells.join('')}${deployOrder(rec).join(' ') || '-'}`,
+      name.padEnd(width) + round.padEnd(7) + cells.map((c) => c.padEnd(10)).join('') + order,
     );
+  row('workflow', 'round', ['push 1', 'push 2', 'push 3', 'push 4', 'push 5'], 'order');
+  for (const rec of shown) {
+    const cells = [0, 1, 2, 3, 4].map((i) => (rec.pushes[i] ? MARK[fate(rec.pushes[i])] : ''));
+    row(rec.case, String(rec.round), cells, deployOrder(rec).join(' ') || 'none');
   }
 }

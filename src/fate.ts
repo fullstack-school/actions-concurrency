@@ -34,9 +34,9 @@ export function fate({ n, run }: Push): Fate {
   if (!run) throw new Error(`push ${n} has no run`);
   const deploy = run.jobs.find((j) => j.name === 'deploy');
   if (deploy?.conclusion === 'success') return 'deployed';
-  // A run cancelled in line has no jobs, or a deploy job with no steps: no runner ever picked it up.
+  // With the group on the workflow, a run cancelled in line has no jobs: no runner ever picked it up.
   if (run.conclusion === 'cancelled')
-    return run.deployStep ? 'cancelled while running' : 'cancelled while waiting';
+    return deploy?.startedAt ? 'cancelled while running' : 'cancelled while waiting';
   if (run.conclusion === 'failure' && run.jobs.length === 0) return 'invalid workflow';
   throw new Error(`push ${n}: ${run.conclusion}, not a case this repo knows`);
 }

@@ -2,6 +2,22 @@
   "name": "actions-concurrency",
   "title": "GitHub Actions concurrency cancels the deploy waiting in line",
   "article": "https://fullstack.school/github-actions-concurrency/",
-  "measured": { "on": "", "items": [] },
+  "measured": {
+    "on": "26 Dec 2026 · five pushes 5 seconds apart, a 30-second deploy, 3 rounds per setting on GitHub-hosted ubuntu-24.04 runners · agent runs: Claude Code 2.1.358, claude-opus-5-6",
+    "items": [
+      {
+        "value": "2 of 5",
+        "label": "pushes that deployed with the default group, and with cancel-in-progress: false, in all three rounds of each"
+      },
+      {
+        "value": "3 of 5",
+        "label": "services that never shipped when each run deployed only what its own push changed"
+      },
+      {
+        "value": "0 of 6",
+        "label": "Claude Code deploy workflows that set queue: max; all six kept the default one-run line"
+      }
+    ]
+  },
   "tryInXano": false
 }
