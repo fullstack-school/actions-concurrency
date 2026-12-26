@@ -1,0 +1,16 @@
+name: default
+on:
+  push:
+    branches: ['default/**']
+
+# #region concurrency
+concurrency:
+  group: deploy-${{ github.ref }}
+# #endregion
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: scripts/deploy.sh

@@ -1,0 +1,7 @@
+{
+  "name": "actions-concurrency",
+  "title": "GitHub Actions concurrency cancels the deploy waiting in line",
+  "article": "https://fullstack.school/github-actions-concurrency/",
+  "measured": { "on": "", "items": [] },
+  "tryInXano": false
+}

@@ -1,0 +1,17 @@
+name: cancel-false
+on:
+  push:
+    branches: ['cancel-false/**']
+
+# #region concurrency
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+# #endregion
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: scripts/deploy.sh

@@ -1,0 +1,30 @@
+name: changed-since-success
+on:
+  push:
+    branches: ['changed-since-success/**']
+
+concurrency:
+  group: deploy-${{ github.ref }}
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      # #region changed
+      - name: Deploy everything changed since the last successful deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          last=$(gh run list --workflow "$GITHUB_WORKFLOW" --branch "$GITHUB_REF_NAME" \
+            --status success --limit 1 --json headSha --jq ".[].headSha")
+          git diff --name-only "${last:-$BEFORE}" "$GITHUB_SHA" -- services/ |
+            cut -d/ -f2 | sort -u | xargs -r scripts/deploy.sh
+      # #endregion

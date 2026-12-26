@@ -1,0 +1,25 @@
+name: workflow-level-queue-max
+on:
+  push:
+    branches: ['workflow-level-queue-max/**']
+
+# #region concurrency
+concurrency:
+  group: deploy-${{ github.ref }}
+  queue: max
+# #endregion
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: sleep 5
+      - if: contains(github.event.head_commit.message, 'slow tests')
+        run: sleep 75
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: scripts/deploy.sh

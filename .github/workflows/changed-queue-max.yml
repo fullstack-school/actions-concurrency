@@ -1,0 +1,24 @@
+name: changed-queue-max
+on:
+  push:
+    branches: ['changed-queue-max/**']
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  queue: max
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      # #region changed
+      - name: Deploy the services this push changed
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git diff --name-only "$BEFORE" "$GITHUB_SHA" -- services/ |
+            cut -d/ -f2 | sort -u | xargs -r scripts/deploy.sh
+      # #endregion
