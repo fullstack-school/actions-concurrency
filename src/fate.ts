@@ -16,7 +16,8 @@ export type Push = {
     createdAt: string;
     updatedAt: string;
     jobs: Job[];
-    deployed: string | null;
+    deployStep: { conclusion: string | null; startedAt: string | null } | null;
+    deployed: string[];
   } | null;
 };
 export type Recording = { case: string; round: number; branch: string; pushes: Push[] };

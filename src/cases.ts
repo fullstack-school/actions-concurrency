@@ -11,14 +11,17 @@ const oneServiceEach: Commit[] = ['api', 'web', 'worker', 'billing', 'emails'].m
   (service, i) => ({ message: `commit ${i + 1}: ${service}`, service }),
 );
 
-export const CASES: Record<string, { commits: Commit[]; branch?: string }> = {
+export const CASES: Record<
+  string,
+  { commits: Commit[]; branch?: string; workflow?: string; invalid?: boolean }
+> = {
   default: { commits: five },
   'cancel-false': { commits: five },
   'cancel-true': { commits: five },
-  'conditional-feature': { commits: five, branch: 'conditional/feature' },
-  'conditional-release': { commits: five, branch: 'conditional/release' },
+  'conditional-feature': { commits: five, branch: 'conditional/feature', workflow: 'conditional' },
+  'conditional-release': { commits: five, branch: 'conditional/release', workflow: 'conditional' },
   'queue-max': { commits: five },
-  'queue-max-cancel-true': { commits: five },
+  'queue-max-cancel-true': { commits: five, invalid: true },
   'job-level': { commits: slowSecond },
   'job-level-queue-max': { commits: slowSecond },
   'workflow-level-queue-max': { commits: slowSecond },
