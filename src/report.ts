@@ -13,8 +13,8 @@ export const load = (): Recording[] =>
     );
 
 const MARK: Record<Fate, string> = {
-  deployed: 'deployed',
-  'cancelled while waiting': 'never ran',
+  deployed: 'ran',
+  'cancelled while waiting': 'never',
   'cancelled while running': 'cut off',
   'invalid workflow': 'invalid',
 };
@@ -25,7 +25,7 @@ if (import.meta.main) {
   const width = Math.max(...shown.map((r) => r.case.length)) + 2;
   const row = (name: string, round: string, cells: string[], order: string) =>
     console.log(
-      name.padEnd(width) + round.padEnd(7) + cells.map((c) => c.padEnd(10)).join('') + order,
+      name.padEnd(width) + round.padEnd(6) + cells.map((c) => c.padEnd(8)).join('') + order,
     );
   row('workflow', 'round', ['push 1', 'push 2', 'push 3', 'push 4', 'push 5'], 'order');
   for (const rec of shown) {

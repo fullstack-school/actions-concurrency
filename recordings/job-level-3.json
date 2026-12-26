@@ -1,0 +1,109 @@
+{
+  "case": "job-level",
+  "round": 3,
+  "branch": "job-level/3-my4owgzx",
+  "pushes": [
+    {
+      "n": 1,
+      "message": "commit 1",
+      "sha": "b91b460dddb1503c9ff499fa814d1ae665d85892",
+      "pushedAt": "2026-12-26T17:25:05.328Z",
+      "run": {
+        "id": 51982246071,
+        "url": "https://github.com/fullstack-school/actions-concurrency/actions/runs/51982246071",
+        "conclusion": "success",
+        "createdAt": "2026-12-26T17:25:06Z",
+        "updatedAt": "2026-12-26T17:25:56Z",
+        "jobs": [
+          {
+            "name": "test",
+            "conclusion": "success",
+            "startedAt": "2026-12-26T17:25:10Z",
+            "completedAt": "2026-12-26T17:25:19Z"
+          },
+          {
+            "name": "deploy",
+            "conclusion": "success",
+            "startedAt": "2026-12-26T17:25:21Z",
+            "completedAt": "2026-12-26T17:25:55Z"
+          }
+        ],
+        "deployStep": {
+          "conclusion": "success",
+          "startedAt": "2026-12-26T17:25:23Z"
+        },
+        "deployed": [
+          "everything"
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "message": "commit 2 (slow tests)",
+      "sha": "b27c4847bb2f0e69f80aac34b64b5bb2c2dc278e",
+      "pushedAt": "2026-12-26T17:25:10.554Z",
+      "run": {
+        "id": 51982257144,
+        "url": "https://github.com/fullstack-school/actions-concurrency/actions/runs/51982257144",
+        "conclusion": "success",
+        "createdAt": "2026-12-26T17:25:11Z",
+        "updatedAt": "2026-12-26T17:27:20Z",
+        "jobs": [
+          {
+            "name": "test",
+            "conclusion": "success",
+            "startedAt": "2026-12-26T17:25:15Z",
+            "completedAt": "2026-12-26T17:26:38Z"
+          },
+          {
+            "name": "deploy",
+            "conclusion": "success",
+            "startedAt": "2026-12-26T17:26:41Z",
+            "completedAt": "2026-12-26T17:27:19Z"
+          }
+        ],
+        "deployStep": {
+          "conclusion": "success",
+          "startedAt": "2026-12-26T17:26:47Z"
+        },
+        "deployed": [
+          "everything"
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "message": "commit 3",
+      "sha": "ae084b7371012a0dbcc036e88de3f45f8fe9d701",
+      "pushedAt": "2026-12-26T17:25:15.527Z",
+      "run": {
+        "id": 51982267712,
+        "url": "https://github.com/fullstack-school/actions-concurrency/actions/runs/51982267712",
+        "conclusion": "success",
+        "createdAt": "2026-12-26T17:25:17Z",
+        "updatedAt": "2026-12-26T17:26:34Z",
+        "jobs": [
+          {
+            "name": "test",
+            "conclusion": "success",
+            "startedAt": "2026-12-26T17:25:20Z",
+            "completedAt": "2026-12-26T17:25:28Z"
+          },
+          {
+            "name": "deploy",
+            "conclusion": "success",
+            "startedAt": "2026-12-26T17:25:57Z",
+            "completedAt": "2026-12-26T17:26:34Z"
+          }
+        ],
+        "deployStep": {
+          "conclusion": "success",
+          "startedAt": "2026-12-26T17:26:01Z"
+        },
+        "deployed": [
+          "everything"
+        ]
+      }
+    }
+  ]
+}

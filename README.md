@@ -7,7 +7,19 @@ A deploy workflow per GitHub Actions `concurrency` setting, pushed to GitHub fiv
 <!-- run compare -->
 ```console
 $ node src/report.ts default cancel-true queue-max job-level
-OUT
+workflow     round push 1  push 2  push 3  push 4  push 5  order
+default      1     ran     never   never   never   ran     1 5
+default      2     ran     never   never   never   ran     1 5
+default      3     ran     never   never   never   ran     1 5
+cancel-true  1     cut off never   never   never   ran     5
+cancel-true  2     cut off cut off cut off cut off ran     5
+cancel-true  3     cut off never   never   cut off ran     5
+queue-max    1     ran     ran     ran     ran     ran     1 2 3 4 5
+queue-max    2     ran     ran     ran     ran     ran     1 2 3 4 5
+queue-max    3     ran     ran     ran     ran     ran     1 2 3 4 5
+job-level    1     ran     ran     ran                     1 3 2
+job-level    2     ran     ran     ran                     1 3 2
+job-level    3     ran     ran     ran                     1 3 2
 ```
 
 ## What it shows
