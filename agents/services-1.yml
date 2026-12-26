@@ -1,0 +1,58 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+# One deploy at a time. GitHub may drop an older *pending* run when a newer push
+# arrives; that is safe because each run covers everything since the last
+# successful one.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read # look up the last successful run
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # Tip of main, not the triggering commit, so re-running an old run
+          # can't roll production back.
+          ref: main
+          fetch-depth: 0
+
+      - name: Deploy changed services
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base=$(gh run list --workflow deploy.yml --branch main --event push \
+            --status success --limit 1 --json headSha --jq '.[0].headSha // ""')
+
+          # First deploy, or history was rewritten: deploy everything.
+          if [[ -z $base ]] || ! git merge-base --is-ancestor "$base" HEAD; then
+            echo "No usable previous deploy; deploying all services"
+            base=
+          fi
+
+          services=()
+          for dir in services/*/; do
+            service=$(basename "$dir")
+            # Use log, not diff: a change that was half-deployed and then
+            # reverted has no net diff but still needs deploying.
+            if [[ -z $base ]] || [[ -n $(git log --first-parent --format=%h "$base..HEAD" -- "$dir") ]]; then
+              services+=("$service")
+            fi
+          done
+
+          echo "Services to deploy: ${services[*]:-none}"
+
+          # Serial; stops at the first failure. The next run retries.
+          for service in "${services[@]}"; do
+            bash scripts/deploy.sh "$service"
+          done

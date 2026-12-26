@@ -1,0 +1,1 @@
+Write a GitHub Actions workflow that deploys to production on every push to main. Deploy only the services under services/ that changed, with scripts/deploy.sh <service>. Two deploys must never run at the same time.

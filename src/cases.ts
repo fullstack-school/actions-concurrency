@@ -25,4 +25,8 @@ export const CASES: Record<string, { commits: Commit[]; branch?: string }> = {
   changed: { commits: oneServiceEach },
   'changed-queue-max': { commits: oneServiceEach },
   'changed-since-success': { commits: oneServiceEach },
+  // What Claude Code wrote (agents/), with main swapped for the test branch.
+  'agent-services-1': { commits: oneServiceEach },
+  'agent-services-2': { commits: oneServiceEach },
+  'agent-services-3': { commits: oneServiceEach },
 };

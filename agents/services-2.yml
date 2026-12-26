@@ -1,0 +1,63 @@
+name: Deploy to production
+
+on:
+  push:
+    branches: [main]
+
+# One deploy at a time; never interrupt one that is running.
+# GitHub may drop an older *waiting* run when a newer push arrives. That is safe
+# because each service is compared with its last deployed commit, not with the
+# previous push, so the newer run picks up the dropped run's changes.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # needed to diff against the last deployed commit
+
+      - name: Deploy changed services
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/deployments"
+
+          for dir in services/*/; do
+            service=$(basename "$dir")
+            environment="production-$service"
+
+            # Skip only if the latest deployment succeeded and nothing changed since.
+            # A failed or interrupted deployment is always retried.
+            last=$(gh api "$api?environment=$environment&per_page=1" --jq '.[0] // empty | "\(.id) \(.sha)"')
+            if [[ -n "$last" ]]; then
+              read -r last_id last_sha <<< "$last"
+              state=$(gh api "$api/$last_id/statuses?per_page=1" --jq '.[0].state // empty')
+              if [[ "$state" == success ]] && git diff --quiet "$last_sha" HEAD -- "$dir"; then
+                echo "$service: unchanged since $last_sha, skipping"
+                continue
+              fi
+            fi
+
+            # Record the attempt before touching production.
+            id=$(jq -n --arg ref "$GITHUB_SHA" --arg env "$environment" \
+              '{ref: $ref, environment: $env, auto_merge: false, required_contexts: [], production_environment: true}' |
+              gh api "$api" --input - --jq .id)
+
+            if scripts/deploy.sh "$service"; then
+              gh api "$api/$id/statuses" -f state=success --silent
+            else
+              gh api "$api/$id/statuses" -f state=failure --silent
+              echo "::error::Deploying $service failed"
+              exit 1
+            fi
+          done

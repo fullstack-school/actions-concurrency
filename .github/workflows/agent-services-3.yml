@@ -1,0 +1,70 @@
+name: agent-services-3
+
+on:
+  push:
+    branches: ['agent-services-3/**']
+
+# One deploy run at a time; an in-progress deploy is never interrupted.
+# GitHub may drop a *waiting* run when a newer push arrives. That is safe here:
+# each service is compared with what was last deployed, not with the previous
+# push, so the newer run picks up the dropped run's changes.
+concurrency:
+  group: agent-services-3
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  deployments: write # records the deployed commit of each service
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # the last deployed commit can be arbitrarily old
+
+      # Services deploy sequentially in one job (a matrix would overlap them).
+      - name: Deploy changed services
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/deployments"
+          failed=()
+
+          for dir in services/*/; do
+            service=$(basename "$dir")
+            environment="production-$service"
+
+            # Skip only if the latest deployment succeeded and nothing changed since.
+            last=$(gh api --method GET "$api" -f environment="$environment" \
+              -F per_page=1 --jq '.[0] // empty | "\(.id) \(.sha)"')
+            if [[ -n "$last" ]]; then
+              read -r last_id last_sha <<< "$last"
+              state=$(gh api "$api/$last_id/statuses?per_page=1" --jq '.[0].state // empty')
+              if [[ "$state" == success ]] &&
+                git diff --quiet "$last_sha" "$GITHUB_SHA" -- "services/$service"; then
+                echo "$service: unchanged since $last_sha, skipping"
+                continue
+              fi
+            fi
+
+            # Recorded before deploying, so an interrupted deploy is retried next run.
+            id=$(gh api "$api" -f ref="$GITHUB_SHA" -f environment="$environment" \
+              -F auto_merge=false -F 'required_contexts[]' --jq .id)
+
+            if scripts/deploy.sh "$service"; then
+              state=success
+            else
+              state=failure
+              failed+=("$service")
+            fi
+            gh api "$api/$id/statuses" -f state="$state" --silent
+          done
+
+          if (( ${#failed[@]} )); then
+            echo "::error::Failed to deploy: ${failed[*]}"
+            exit 1
+          fi
