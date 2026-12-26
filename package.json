@@ -15,7 +15,8 @@
     "check": "npm run typecheck && npm run lint && npm test",
     "push": "node src/push.ts",
     "refetch": "node src/refetch.ts",
-    "report": "node src/report.ts"
+    "report": "node src/report.ts",
+    "timeline": "node src/timeline.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

@@ -1,4 +1,4 @@
-// npm run report: every recorded round as a table. Reads recordings/, touches no network.
+// npm run report [-- <case> …]: the recorded rounds as a table. Reads recordings/, touches no network.
 import { readdirSync, readFileSync } from 'node:fs';
 import { CASES } from './cases.ts';
 import { deployOrder, type Fate, fate, type Recording } from './fate.ts';
@@ -23,7 +23,8 @@ if (import.meta.main) {
   console.log(
     `${'workflow'.padEnd(26)}round  ${[1, 2, 3, 4, 5].map((n) => `push ${n}`.padEnd(10)).join('')}deploy order`,
   );
-  for (const rec of load()) {
+  const only = process.argv.slice(2);
+  for (const rec of load().filter((r) => !only.length || only.includes(r.case))) {
     const cells = [0, 1, 2, 3, 4].map((i) =>
       (rec.pushes[i] ? MARK[fate(rec.pushes[i])] : '').padEnd(10),
     );

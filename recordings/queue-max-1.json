@@ -1,0 +1,147 @@
+{
+  "case": "queue-max",
+  "round": 1,
+  "branch": "queue-max/1-my4ojtdj",
+  "pushes": [
+    {
+      "n": 1,
+      "message": "commit 1",
+      "sha": "968274f86bda84befc7719ae5299d14bce396ca9",
+      "pushedAt": "2026-12-26T17:15:15.365Z",
+      "run": {
+        "id": 51981052569,
+        "url": "https://github.com/fullstack-school/actions-concurrency/actions/runs/51981052569",
+        "conclusion": "success",
+        "createdAt": "2026-12-26T17:15:16Z",
+        "updatedAt": "2026-12-26T17:16:00Z",
+        "jobs": [
+          {
+            "name": "deploy",
+            "conclusion": "success",
+            "startedAt": "2026-12-26T17:15:20Z",
+            "completedAt": "2026-12-26T17:16:00Z"
+          }
+        ],
+        "deployStep": {
+          "conclusion": "success",
+          "startedAt": "2026-12-26T17:15:27Z"
+        },
+        "deployed": [
+          "everything"
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "message": "commit 2",
+      "sha": "df06ec6522adfd3f4c9748fa37609df942cfc14a",
+      "pushedAt": "2026-12-26T17:15:20.050Z",
+      "run": {
+        "id": 51981063973,
+        "url": "https://github.com/fullstack-school/actions-concurrency/actions/runs/51981063973",
+        "conclusion": "success",
+        "createdAt": "2026-12-26T17:15:21Z",
+        "updatedAt": "2026-12-26T17:16:42Z",
+        "jobs": [
+          {
+            "name": "deploy",
+            "conclusion": "success",
+            "startedAt": "2026-12-26T17:16:03Z",
+            "completedAt": "2026-12-26T17:16:41Z"
+          }
+        ],
+        "deployStep": {
+          "conclusion": "success",
+          "startedAt": "2026-12-26T17:16:08Z"
+        },
+        "deployed": [
+          "everything"
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "message": "commit 3",
+      "sha": "0bd3656108ccafe44b51b075721a9d002b826786",
+      "pushedAt": "2026-12-26T17:15:25.010Z",
+      "run": {
+        "id": 51981074422,
+        "url": "https://github.com/fullstack-school/actions-concurrency/actions/runs/51981074422",
+        "conclusion": "success",
+        "createdAt": "2026-12-26T17:15:26Z",
+        "updatedAt": "2026-12-26T17:17:19Z",
+        "jobs": [
+          {
+            "name": "deploy",
+            "conclusion": "success",
+            "startedAt": "2026-12-26T17:16:45Z",
+            "completedAt": "2026-12-26T17:17:18Z"
+          }
+        ],
+        "deployStep": {
+          "conclusion": "success",
+          "startedAt": "2026-12-26T17:16:46Z"
+        },
+        "deployed": [
+          "everything"
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "message": "commit 4",
+      "sha": "a0b1bca832cd17775edeeae5b68b45829fd40958",
+      "pushedAt": "2026-12-26T17:15:30.056Z",
+      "run": {
+        "id": 51981085574,
+        "url": "https://github.com/fullstack-school/actions-concurrency/actions/runs/51981085574",
+        "conclusion": "success",
+        "createdAt": "2026-12-26T17:15:31Z",
+        "updatedAt": "2026-12-26T17:17:55Z",
+        "jobs": [
+          {
+            "name": "deploy",
+            "conclusion": "success",
+            "startedAt": "2026-12-26T17:17:21Z",
+            "completedAt": "2026-12-26T17:17:55Z"
+          }
+        ],
+        "deployStep": {
+          "conclusion": "success",
+          "startedAt": "2026-12-26T17:17:23Z"
+        },
+        "deployed": [
+          "everything"
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "message": "commit 5",
+      "sha": "3492caa3e8891866b86caa95f6608b0c1e41234a",
+      "pushedAt": "2026-12-26T17:15:34.973Z",
+      "run": {
+        "id": 51981095495,
+        "url": "https://github.com/fullstack-school/actions-concurrency/actions/runs/51981095495",
+        "conclusion": "success",
+        "createdAt": "2026-12-26T17:15:36Z",
+        "updatedAt": "2026-12-26T17:18:36Z",
+        "jobs": [
+          {
+            "name": "deploy",
+            "conclusion": "success",
+            "startedAt": "2026-12-26T17:17:58Z",
+            "completedAt": "2026-12-26T17:18:36Z"
+          }
+        ],
+        "deployStep": {
+          "conclusion": "success",
+          "startedAt": "2026-12-26T17:18:03Z"
+        },
+        "deployed": [
+          "everything"
+        ]
+      }
+    }
+  ]
+}

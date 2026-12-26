@@ -1,0 +1,37 @@
+name: agent-plain-2
+
+on:
+  push:
+    branches: ['agent-plain-2/**']
+
+permissions:
+  contents: read
+
+# One run at a time, so two deploys can never overlap. This covers the whole
+# workflow rather than just the deploy job so that an older commit with slow
+# tests can't deploy after a newer one. In-progress runs are never cancelled,
+# which would risk killing a deploy halfway.
+concurrency:
+  group: agent-plain-2
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/checkout@v6
+      - run: ./scripts/deploy.sh

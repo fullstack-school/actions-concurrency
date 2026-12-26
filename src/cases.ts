@@ -29,6 +29,9 @@ export const CASES: Record<
   'changed-queue-max': { commits: oneServiceEach },
   'changed-since-success': { commits: oneServiceEach },
   // What Claude Code wrote (agents/), with main swapped for the test branch.
+  'agent-plain-1': { commits: five },
+  'agent-plain-2': { commits: five },
+  'agent-plain-3': { commits: five },
   'agent-services-1': { commits: oneServiceEach },
   'agent-services-2': { commits: oneServiceEach },
   'agent-services-3': { commits: oneServiceEach },

@@ -30,16 +30,15 @@ export type Fate =
 
 // #region fate
 /** What happened to one push's deploy, from the run and its jobs as the API returns them. */
-export function fate(push: Push): Fate {
-  const run = push.run;
-  if (!run) throw new Error(`push ${push.n} has no run`);
+export function fate({ n, run }: Push): Fate {
+  if (!run) throw new Error(`push ${n} has no run`);
   const deploy = run.jobs.find((j) => j.name === 'deploy');
   if (deploy?.conclusion === 'success') return 'deployed';
-  if (run.conclusion === 'cancelled') {
-    return push.run?.deployed ? 'cancelled while running' : 'cancelled while waiting';
-  }
+  // A run cancelled in line has no jobs, or a deploy job with no steps: no runner ever picked it up.
+  if (run.conclusion === 'cancelled')
+    return run.deployStep ? 'cancelled while running' : 'cancelled while waiting';
   if (run.conclusion === 'failure' && run.jobs.length === 0) return 'invalid workflow';
-  throw new Error(`push ${push.n}: ${run.conclusion}, not a case this repo knows`);
+  throw new Error(`push ${n}: ${run.conclusion}, not a case this repo knows`);
 }
 // #endregion
 

@@ -1,0 +1,111 @@
+{
+  "case": "changed",
+  "round": 1,
+  "branch": "changed/1-my4ojte5",
+  "pushes": [
+    {
+      "n": 1,
+      "message": "commit 1: api",
+      "sha": "df6e5619c71d187a695a8604cfc5c7df4bc06147",
+      "pushedAt": "2026-12-26T17:15:15.641Z",
+      "run": {
+        "id": 51981053945,
+        "url": "https://github.com/fullstack-school/actions-concurrency/actions/runs/51981053945",
+        "conclusion": "success",
+        "createdAt": "2026-12-26T17:15:17Z",
+        "updatedAt": "2026-12-26T17:15:54Z",
+        "jobs": [
+          {
+            "name": "deploy",
+            "conclusion": "success",
+            "startedAt": "2026-12-26T17:15:20Z",
+            "completedAt": "2026-12-26T17:15:53Z"
+          }
+        ],
+        "deployStep": {
+          "conclusion": "success",
+          "startedAt": "2026-12-26T17:15:22Z"
+        },
+        "deployed": [
+          "api"
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "message": "commit 2: web",
+      "sha": "0e888415a3b8b967c859ee353cc0712a08a5bba6",
+      "pushedAt": "2026-12-26T17:15:20.203Z",
+      "run": {
+        "id": 51981063812,
+        "url": "https://github.com/fullstack-school/actions-concurrency/actions/runs/51981063812",
+        "conclusion": "cancelled",
+        "createdAt": "2026-12-26T17:15:21Z",
+        "updatedAt": "2026-12-26T17:15:27Z",
+        "jobs": [],
+        "deployStep": null,
+        "deployed": []
+      }
+    },
+    {
+      "n": 3,
+      "message": "commit 3: worker",
+      "sha": "cce35d5b861c50d53ce43b90b97feb1ed076f030",
+      "pushedAt": "2026-12-26T17:15:25.316Z",
+      "run": {
+        "id": 51981075154,
+        "url": "https://github.com/fullstack-school/actions-concurrency/actions/runs/51981075154",
+        "conclusion": "cancelled",
+        "createdAt": "2026-12-26T17:15:26Z",
+        "updatedAt": "2026-12-26T17:15:32Z",
+        "jobs": [],
+        "deployStep": null,
+        "deployed": []
+      }
+    },
+    {
+      "n": 4,
+      "message": "commit 4: billing",
+      "sha": "d3e1caf0e0f25c4c28abd6de249ecf900d2185ce",
+      "pushedAt": "2026-12-26T17:15:30.397Z",
+      "run": {
+        "id": 51981085456,
+        "url": "https://github.com/fullstack-school/actions-concurrency/actions/runs/51981085456",
+        "conclusion": "cancelled",
+        "createdAt": "2026-12-26T17:15:31Z",
+        "updatedAt": "2026-12-26T17:15:38Z",
+        "jobs": [],
+        "deployStep": null,
+        "deployed": []
+      }
+    },
+    {
+      "n": 5,
+      "message": "commit 5: emails",
+      "sha": "cfab89dcadb07515650ec0f7a4d22a19214b47fc",
+      "pushedAt": "2026-12-26T17:15:35.388Z",
+      "run": {
+        "id": 51981096540,
+        "url": "https://github.com/fullstack-school/actions-concurrency/actions/runs/51981096540",
+        "conclusion": "success",
+        "createdAt": "2026-12-26T17:15:37Z",
+        "updatedAt": "2026-12-26T17:16:36Z",
+        "jobs": [
+          {
+            "name": "deploy",
+            "conclusion": "success",
+            "startedAt": "2026-12-26T17:15:58Z",
+            "completedAt": "2026-12-26T17:16:36Z"
+          }
+        ],
+        "deployStep": {
+          "conclusion": "success",
+          "startedAt": "2026-12-26T17:16:04Z"
+        },
+        "deployed": [
+          "emails"
+        ]
+      }
+    }
+  ]
+}
